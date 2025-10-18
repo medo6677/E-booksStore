@@ -1,0 +1,100 @@
+/* Minimal polish styles. Bootstrap 5 handles most layout. */
+/* README: All pages include this stylesheet. No external network needed. */
+
+:root {
+  --brand:#3b82f6; /* Tailwind-ish blue */
+  --brand-dark:#1d4ed8;
+  --accent:#10b981; /* green */
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background-color:#f8fafc;
+}
+
+.navbar-brand span.logo {
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+.card.book-card {
+  transition: transform .15s ease, box-shadow .15s ease;
+  border:none;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  border-radius: .75rem;
+  overflow:hidden; /* keep inner content within rounded corners */
+}
+.card.book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.10);
+}
+
+.card-img-top.cover {
+  height: 240px;
+  object-fit: cover;
+  border-top-left-radius:.75rem;
+  border-top-right-radius:.75rem;
+}
+
+.badge-new {
+  background: linear-gradient(45deg, var(--brand), var(--accent));
+}
+
+.rating .bi-star-fill { color: #f59e0b; }
+.rating .bi-star { color: #d1d5db; }
+
+.btn-fav.active {
+  color:#ef4444 !important;
+}
+
+.truncate-2 {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.truncate-3 {
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.sidebar {
+  position:sticky;
+  top:1rem;
+}
+
+.form-range + .range-values {
+  font-size:.9rem;
+  color:#6b7280;
+}
+
+.img-cover-lg {
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+  border-radius:.75rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.10);
+}
+
+/* Ensure action buttons inside cards wrap nicely and don't overflow */
+.card .actions { 
+  gap:.5rem !important; 
+}
+.card .actions .btn { 
+  flex:0 0 auto; 
+  white-space:nowrap; 
+}
+
+.table thead th { white-space:nowrap; }
+
+.fade-in {
+  animation: fadeIn .2s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(4px);} to { opacity:1; transform:none;}
+}
